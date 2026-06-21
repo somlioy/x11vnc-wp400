@@ -1,0 +1,33 @@
+# Generated packages and release assets
+dist/
+build/
+
+*.ipk
+*.deb
+*.tar.gz
+SHA256SUMS
+
+# Build workspaces
+build/
+ipk-build/
+bundle/
+full-bundle/
+analyze/
+packages/
+
+# Extracted archives
+control.tar.gz
+data.tar.gz
+debian-binary
+
+# Temporary and editor files
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,6 @@
+#!/bin/sh
+
+export DISPLAY=:0
+export LD_LIBRARY_PATH=/opt/x11vnc/lib
+
+exec /opt/x11vnc/bin/x11vnc "$@"

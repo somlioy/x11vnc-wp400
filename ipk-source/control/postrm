@@ -1,0 +1,15 @@
+#!/bin/sh
+
+if [ -n "${IPKG_INSTROOT:-}" ]; then
+    exit 0
+fi
+
+rm -f /etc/rc.d/S99_x11vnc
+rm -f /var/run/x11vnc.pid
+rm -f /var/log/x11vnc.log
+rm -f /etc/x11vnc/config
+rm -f /etc/x11vnc/x11vnc.conf
+rm -f /etc/x11vnc/passwd
+rmdir /etc/x11vnc 2>/dev/null || true
+
+exit 0

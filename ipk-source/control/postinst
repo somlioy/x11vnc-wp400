@@ -1,0 +1,54 @@
+#!/bin/sh
+
+if [ -n "${IPKG_INSTROOT:-}" ]; then
+    exit 0
+fi
+
+chmod 0755 /opt/x11vnc/bin/x11vnc
+chmod 0755 /opt/x11vnc/run-x11vnc
+chmod 0755 /etc/init.d/x11vnc
+
+# Older development packages used this file to block manual service starts.
+# The init script now uses enable/disable only for boot autostart.
+rm -f /etc/x11vnc/config
+
+if [ -f /etc/x11vnc/passwd ]; then
+    chmod 0600 /etc/x11vnc/passwd
+fi
+
+/etc/init.d/x11vnc enable >/dev/null 2>&1 || true
+/etc/init.d/x11vnc start >/dev/null 2>&1 || true
+
+echo
+echo "x11vnc has been installed or upgraded."
+echo
+
+if [ ! -f /etc/x11vnc/passwd ]; then
+    echo "No VNC password is configured yet. x11vnc will start without password authentication until you create one."
+    echo
+    echo "Create one later with:"
+    echo
+    echo "  /opt/x11vnc/run-x11vnc -storepasswd /etc/x11vnc/passwd"
+    echo "  chmod 600 /etc/x11vnc/passwd"
+    echo
+fi
+
+echo "Automatic boot startup is enabled by default."
+echo "The enable/disable commands only control boot startup; manual start still works."
+echo "The installer also tries to start x11vnc immediately."
+echo
+echo "Disable it with:"
+echo
+echo "  /etc/init.d/x11vnc disable"
+echo
+echo "Re-enable it with:"
+echo
+echo "  /etc/init.d/x11vnc enable"
+echo
+echo "Start or restart the service with:"
+echo
+echo "  /etc/init.d/x11vnc start"
+echo "  /etc/init.d/x11vnc restart"
+echo
+
+exit 0

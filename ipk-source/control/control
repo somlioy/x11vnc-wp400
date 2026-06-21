@@ -1,0 +1,11 @@
+Package: x11vnc-wp400
+Version: 0.9.16-fw30-1
+Architecture: arm64
+Maintainer: Vegard Sømliøy <somlioy+git@gmail.com>
+Section: admin
+Priority: optional
+Installed-Size: __INSTALLED_SIZE__
+Description: x11vnc server for WAGO WP400 firmware 30
+ Shares the existing WP400 Xorg display on TCP port 5900.
+ Includes a private ARM64 runtime library bundle validated against
+ WAGO WP400 firmware 30 and glibc 2.35.

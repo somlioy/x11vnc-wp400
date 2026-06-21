@@ -1,0 +1,11 @@
+#!/bin/sh
+
+if [ -n "${IPKG_INSTROOT:-}" ]; then
+    exit 0
+fi
+
+if [ -x /etc/init.d/x11vnc ]; then
+    /etc/init.d/x11vnc stop >/dev/null 2>&1 || true
+fi
+
+exit 0

@@ -1,0 +1,151 @@
+#!/bin/sh
+
+PROGRAM="/opt/x11vnc/run-x11vnc"
+CONFIG="/etc/x11vnc/x11vnc.conf"
+PASSWORD="/etc/x11vnc/passwd"
+PIDFILE="/var/run/x11vnc.pid"
+LOGFILE="/var/log/x11vnc.log"
+DISPLAY_SOCKET="/tmp/.X11-unix/X0"
+BOOT_LINK="/etc/rc.d/S99_x11vnc"
+
+is_running()
+{
+    [ -f "$PIDFILE" ] || return 1
+
+    PID="$(cat "$PIDFILE" 2>/dev/null)"
+
+    [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null
+}
+
+wait_for_display()
+{
+    COUNT=0
+
+    while [ ! -S "$DISPLAY_SOCKET" ] && [ "$COUNT" -lt 60 ]; do
+        sleep 1
+        COUNT=$((COUNT + 1))
+    done
+
+    [ -S "$DISPLAY_SOCKET" ]
+}
+
+enable_service()
+{
+    ln -sf ../init.d/x11vnc "$BOOT_LINK"
+    echo "x11vnc will start at boot"
+}
+
+disable_service()
+{
+    rm -f "$BOOT_LINK"
+    echo "x11vnc will not start at boot"
+}
+
+start_service()
+{
+    if [ ! -f "$CONFIG" ]; then
+        echo "Missing x11vnc rc file: $CONFIG"
+        return 1
+    fi
+
+    if is_running; then
+        echo "x11vnc is already running with PID $(cat "$PIDFILE")"
+        return 0
+    fi
+
+    rm -f "$PIDFILE"
+
+    if [ ! -x "$PROGRAM" ]; then
+        echo "Missing executable: $PROGRAM"
+        return 1
+    fi
+
+    if ! wait_for_display; then
+        echo "X display socket did not appear: $DISPLAY_SOCKET"
+        return 1
+    fi
+
+    echo "Starting x11vnc"
+
+    rfbauthArguments=""
+
+    if [ -f "$PASSWORD" ]; then
+        rfbauthArguments="-rfbauth $PASSWORD"
+    fi
+
+    /sbin/start-stop-daemon \
+        --start \
+        --background \
+        --make-pidfile \
+        --pidfile "$PIDFILE" \
+        --exec "$PROGRAM" \
+        -- \
+        -rc "$CONFIG" \
+        -auth /dev/null \
+        $rfbauthArguments
+
+    sleep 2
+
+    if ! is_running; then
+        echo "x11vnc failed to start"
+        tail -50 "$LOGFILE" 2>/dev/null
+        rm -f "$PIDFILE"
+        return 1
+    fi
+
+    echo "x11vnc started with PID $(cat "$PIDFILE")"
+}
+
+stop_service()
+{
+    if is_running; then
+        echo "Stopping x11vnc"
+
+        /sbin/start-stop-daemon \
+            --stop \
+            --pidfile "$PIDFILE" \
+            --retry TERM/5/KILL/2
+    else
+        killall x11vnc 2>/dev/null || true
+    fi
+
+    rm -f "$PIDFILE"
+}
+
+status_service()
+{
+    if is_running; then
+        echo "x11vnc is running with PID $(cat "$PIDFILE")"
+        return 0
+    fi
+
+    echo "x11vnc is not running"
+    return 1
+}
+
+case "${1:-}" in
+    start)
+        start_service
+        ;;
+    stop)
+        stop_service
+        ;;
+    restart)
+        stop_service
+        sleep 1
+        start_service
+        ;;
+    status)
+        status_service
+        ;;
+    enable)
+        enable_service
+        ;;
+    disable)
+        disable_service
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status|enable|disable}"
+        exit 1
+        ;;
+esac

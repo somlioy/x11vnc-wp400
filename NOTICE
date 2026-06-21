@@ -1,0 +1,10 @@
+The MIT License in the LICENSE file applies only to the original packaging,
+integration, configuration, helper scripts, and documentation in this
+repository unless otherwise stated.
+
+Third-party executables and shared libraries distributed in release assets,
+including x11vnc and bundled runtime libraries, are not relicensed by this
+repository and retain their respective upstream licenses and copyright notices.
+
+WAGO and WP400 are names associated with WAGO GmbH & Co. KG. This repository
+is an independent community integration and is not an official WAGO product.
