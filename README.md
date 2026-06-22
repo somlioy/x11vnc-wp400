@@ -79,19 +79,6 @@ opkg install --force-reinstall \
 
 This is not an official WAGO package.
 
-## Release naming suggestion
-
-Use one versioned asset and one stable alias for GitHub releases.
-
-Suggested pair:
-
-```text
-x11vnc-wp400_0.9.16-fw30-1_arm64.ipk
-x11vnc-wp400_latest_arm64.ipk
-```
-
-Keep the versioned filename for traceability and the stable alias for scripts or `latest/download` links that should not depend on the build version.
-
 ## Use the service
 
 Boot startup is enabled by default.
