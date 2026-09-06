@@ -2,6 +2,10 @@
 
 Use this document when you need the x11vnc runtime requirements or when a prepared WP400 is not available as the source for the binary and private libraries.
 
+**NOTE: THESE REQUIREMENTS ARE ONLY FOR DOCUMENTATION PURPOSES.**
+
+**THE RELEASED PACKAGE CONTAINS THE NECESSARY LIBRARIES.**
+
 ## Package source files
 
 The IPK source files are tracked in the repository under `ipk-source/`:
