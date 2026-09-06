@@ -58,23 +58,19 @@ The uploaded IPK is deleted automatically by WBM after installation.
 Copy the IPK to the panel:
 
 ```sh
-scp \
-    x11vnc-wp400_0.9.16-fw30-1_arm64.ipk \
-    root@PANEL_IP:/tmp/
+scp x11vnc-wp400_0.9.16-fw30-1_arm64.ipk root@PANEL_IP:/tmp/
 ```
 
 Install:
 
 ```sh
-opkg install \
-    /tmp/x11vnc-wp400_0.9.16-fw30-1_arm64.ipk
+opkg install /tmp/x11vnc-wp400_0.9.16-fw30-1_arm64.ipk
 ```
 
 For reinstall, same-version installation, downgrade, or file-ownership conflict:
 
 ```sh
-opkg install --force-reinstall \
-    /tmp/x11vnc-wp400_0.9.16-fw30-1_arm64.ipk
+opkg install --force-reinstall /tmp/x11vnc-wp400_0.9.16-fw30-1_arm64.ipk
 ```
 
 This is not an official WAGO package.
@@ -102,9 +98,7 @@ Optional: create a VNC password.
 Run:
 
 ```sh
-/opt/x11vnc/run-x11vnc \
-    -storepasswd \
-    /etc/x11vnc/passwd
+/opt/x11vnc/run-x11vnc -storepasswd /etc/x11vnc/passwd
 ```
 
 When prompted, enter the password twice and answer `yes` when asked to write the password to `/etc/x11vnc/passwd`.
